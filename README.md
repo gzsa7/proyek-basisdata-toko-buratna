@@ -1,4 +1,4 @@
-# Proyek Basis Data: Penjualan â€” Toko Kelontong Bu Ratna
+# Proyek Basis Data: Penjualan Toko Kelontong Bu Ratna
 
 Repositori ini berisi seluruh artefak perancangan, implementasi, audit mandiri, dan pembaruan skema basis data MySQL/MariaDB (`proyek_17250073`) yang dikerjakan secara langsung melalui **OpenCode CLI** tanpa aplikasi perantara maupun ORM.
 
