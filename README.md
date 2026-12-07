@@ -12,11 +12,11 @@ Repositori ini berisi seluruh artefak perancangan, implementasi, audit mandiri, 
 | No | Nama Lengkap | NIM | Peran Presentasi |
 |---:|---|---|---|
 | 1 | Ghaza Abdilah Al Ghifary | 17250073 | Studi Kasus, Masalah Bisnis & Batasan Skema |
-| 2 | *(Isi Nama Anggota 2)* | *(Isi NIM)* | Instalasi OpenCode CLI & Koneksi Server MySQL |
-| 3 | *(Isi Nama Anggota 3)* | *(Isi NIM)* | Pembentukan 9 Tabel InnoDB & Data Contoh |
-| 4 | *(Isi Nama Anggota 4)* | *(Isi NIM)* | Arsitektur Relasi (ERD) & Solusi Kasus Bisnis |
-| 5 | *(Isi Nama Anggota 5)* | *(Isi NIM)* | Audit Mandiri Database & Query Analitik |
-| 6 | *(Isi Nama Anggota 6)* | *(Isi NIM)* | Perubahan Struktur (`ALTER TABLE`) & Perbaikan Data (`UPDATE`) |
+| 2 | Muhammad Faris Aprizal   | 17250068 | Instalasi OpenCode CLI & Koneksi Server MySQL |
+| 3 | Nabila Mutiara Ramadhani | 17250261 | Pembentukan 9 Tabel InnoDB & Data Contoh |
+| 4 | Siti Rahma Laily         | 17250527 | Arsitektur Relasi (ERD) & Solusi Kasus Bisnis |
+| 5 | Claudia Natasya          | 17250578 | Audit Mandiri Database & Query Analitik |
+| 6 | Adelia Putri Widodo      | 17250260 | Perubahan Struktur (`ALTER TABLE`) & Perbaikan Data (`UPDATE`) |
 
 ---
 
@@ -64,26 +64,3 @@ Pemeriksaan *read-only* terhadap struktur dan data menghasilkan 3 temuan utama:
 * **Query Analitik (`JOIN` & `GROUP BY ... HAVING`):** Mengidentifikasi 5 pelanggan berutang dengan total piutang **Rp447.500**; produk yang paling sering dibeli secara agregat oleh kelompok pelanggan berutang adalah **Kopi Bubuk Sachet** sebanyak **18 unit** (10 unit oleh Dedi Kurniawan dan 8 unit oleh Hendra Gunawan).
 * **Perubahan Struktur (`ALTER TABLE`):** Menambahkan kolom `tanggal_jatuh_tempo DATE NULL` setelah `tanggal_pesanan` pada tabel `pesanan` untuk mendukung pelacakan *aging* piutang.
 * **Perbaikan Data (`UPDATE` Terbatas `WHERE`):** Memperbarui `status_pesanan` pada `id_pesanan = 9` (`TRX-20260310-009`) dari `diproses` menjadi `selesai` karena pesanan telah berumur 266 hari dan memiliki 3 catatan pembayaran, sementara `status_pembayaran` tetap `dicicil` (sisa utang Rp29.500).
-
----
-
-## Struktur Berkas Repositori
-```text
-.
-â”œâ”€â”€ README.md                        # Dokumentasi utama proyek dan anggota kelompok
-â”œâ”€â”€ proyek_17250073.sql              # Skrip SQL dump struktur dan data database
-â”œâ”€â”€ session-opencode-basisdata.md    # Log lengkap sesi interaksi OpenCode CLI
-â”œâ”€â”€ catatan.md                       # Ringkasan temuan audit dan tindak lanjut
-â”œâ”€â”€ prompt/
-â”‚   â”œâ”€â”€ 01-skema.txt                 # Prompt pembentukan skema dan data contoh
-â”‚   â”œâ”€â”€ 02-periksa.txt               # Prompt audit mandiri database
-â”‚   â””â”€â”€ 03-lanjutan.txt              # Prompt analitik, ALTER TABLE, dan UPDATE
-â””â”€â”€ bukti/
-    â”œâ”€â”€ Cuplikan layar 2026-12-01 135805.jpg   # Diagram relasi (Designer phpMyAdmin)
-    â””â”€â”€ ...                                    # Tangkapan layar sesi eksekusi OpenCode
-```
-
-## Cara Menjalankan / Impor Database
-1. Buka **phpMyAdmin** melalui XAMPP Control Panel (atau masuk ke CLI MariaDB/MySQL).
-2. Buat database baru bernama `proyek_17250073` dengan collation `utf8mb4_unicode_ci`.
-3. Pilih database `proyek_17250073`, buka tab **Import**, lalu pilih berkas `proyek_17250073.sql` dan klik **Import**.
